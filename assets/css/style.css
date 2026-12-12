@@ -1,0 +1,612 @@
+/**
+ * Trendy Shop - Vertical Mobile-First Boutique Stylesheet
+ * Portrait single-column layout tailored for smartphone ergonomics and thumb navigation.
+ */
+
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg-gradient);
+  background-attachment: fixed;
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  font-weight: var(--font-weight-normal);
+  transition: background var(--transition-slow), color var(--transition-normal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-deep);
+  outline-offset: 2px;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .link-card-arrow svg {
+  transform: rotate(180deg);
+}
+
+/* Vertical Mobile-First Page Shell */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 16px 40px;
+  position: relative;
+}
+
+/* Compact Portrait Top Bar */
+.boutique-topbar {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 4px 14px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 20;
+}
+
+.topbar-brand {
+  font-family: var(--font-family-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.topbar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--color-primary-deep);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.topbar-cta:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(133, 81, 79, 0.24);
+}
+
+/* Vertical Portrait Container */
+.link-page-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Single-Elevation Vertical Boutique Card */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 26px;
+  box-shadow: var(--card-shadow);
+  padding: 28px 20px 24px;
+  transition: background var(--transition-normal), border-color var(--transition-normal);
+}
+
+/* Vertical Single-Column Boutique Stack */
+.boutique-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Portrait Brand Hero Section (Clean Separation via Hairline Divider, No Nested Card) */
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.profile-hero-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.avatar-container {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.avatar-container:hover {
+  transform: translateY(-2px);
+}
+
+.profile-avatar {
+  width: 100%;
+  height: auto;
+  max-height: 185px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(133, 81, 79, 0.14));
+  display: block;
+}
+
+[data-theme="dark"] .profile-avatar {
+  filter: brightness(1.1) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.brand-logo-badge {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.brand-kicker {
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-deep);
+  letter-spacing: 0.04em;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.profile-name {
+  font-family: var(--font-family-display);
+  font-size: 1.9rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary-deep);
+  flex-shrink: 0;
+}
+
+.profile-bio {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  max-width: 340px;
+  line-height: 1.6;
+}
+
+/* Clean Unboxed Metadata (Zero-Pill Discipline) */
+.boutique-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* Direct Phone Copy Row (Mobile Thumb Friendly >= 44px) */
+.boutique-direct-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  margin-top: 4px;
+}
+
+.boutique-phone-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  direction: ltr;
+}
+
+.boutique-copy-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.boutique-copy-phone-btn:hover {
+  background: var(--btn-hover);
+  border-color: var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+/* Channels Stack */
+.channels-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.channels-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.channels-title {
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.channels-count {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Mobile-Optimized Tap Cards (>= 66px height for effortless thumb tap) */
+.link-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  min-height: 66px;
+  border-radius: 16px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--btn-text);
+  text-decoration: none;
+  box-shadow: var(--btn-shadow);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+}
+
+.link-card:hover {
+  background: var(--btn-hover);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(133, 81, 79, 0.12);
+}
+
+.link-card:active {
+  transform: scale(0.985);
+}
+
+/* Primary Focal Channel (WhatsApp Direct) */
+.link-card-featured {
+  background: linear-gradient(135deg, #85514f 0%, #a56c69 100%);
+  border-color: #85514f;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(133, 81, 79, 0.24);
+}
+
+.link-card-featured:hover {
+  background: linear-gradient(135deg, #734341 0%, #945d5a 100%);
+  border-color: #734341;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(133, 81, 79, 0.32);
+}
+
+.link-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+  color: var(--color-primary-deep);
+  transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+  z-index: 1;
+}
+
+.link-card:hover .link-card-icon {
+  transform: scale(1.05);
+  background: var(--color-primary-deep);
+  border-color: var(--color-primary-deep);
+  color: #ffffff;
+}
+
+.link-card-featured .link-card-icon {
+  background: rgba(255, 234, 219, 0.18);
+  border-color: rgba(255, 234, 219, 0.38);
+  color: #ffeadb;
+}
+
+.link-card-featured:hover .link-card-icon {
+  background: #ffeadb;
+  border-color: #ffeadb;
+  color: #734341;
+}
+
+[data-theme="dark"] .link-card-icon {
+  background: rgba(203, 151, 149, 0.14);
+  border-color: rgba(223, 182, 181, 0.22);
+  color: #ffeadb;
+}
+
+.link-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.link-card-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.98rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.link-card-subtitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.link-card-featured .link-card-subtitle {
+  color: rgba(255, 234, 219, 0.92);
+}
+
+.link-card-arrow {
+  color: var(--color-text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-card:hover .link-card-arrow {
+  color: var(--color-primary-deep);
+  transform: translateX(-3px);
+}
+
+.link-card-featured .link-card-arrow,
+.link-card-featured:hover .link-card-arrow {
+  color: #ffeadb;
+}
+
+/* Thumb-Zone 2x2 Action Grid */
+.public-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 46px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.86rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--btn-shadow);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.toolbar-btn:hover {
+  color: var(--color-primary-deep);
+  background: var(--btn-hover);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.toolbar-btn:active {
+  transform: scale(0.98);
+}
+
+/* Quiet Boutique Footer */
+.page-footer {
+  margin-top: 6px;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footer-brand-link {
+  color: var(--color-primary-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: var(--font-weight-semibold);
+  transition: color var(--transition-fast);
+}
+
+.footer-brand-link:hover {
+  color: var(--color-text);
+}
+
+/* Website Link (if configured) */
+.website-link-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Inside Simulated Device Preview (edit.html) */
+.device-inner-content .glass-card {
+  padding: 20px 14px;
+  border-radius: 20px;
+}
+
+.device-inner-content .boutique-stack {
+  gap: 16px;
+}
+
+.device-inner-content .profile-hero {
+  padding-bottom: 14px;
+  gap: 10px;
+}
+
+.device-inner-content .avatar-container {
+  max-width: 235px;
+}
+
+.device-inner-content .profile-name {
+  font-size: 1.4rem;
+}
+
+.device-inner-content .link-card {
+  padding: 12px 14px;
+  min-height: 58px;
+  gap: 12px;
+}
+
+.device-inner-content .link-card-icon {
+  width: 38px;
+  height: 38px;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+  gap: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-deep);
+}

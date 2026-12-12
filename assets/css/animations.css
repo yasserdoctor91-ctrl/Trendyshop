@@ -1,0 +1,170 @@
+/**
+ * Trendy Shop - Refined Keyframe Animations & Ambient Motion
+ * Compositor-only properties (transform, opacity) with reduced-motion respect.
+ */
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes scale-down {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+.modal-closing {
+  animation: fade-out 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.modal-closing .modal-card {
+  animation: scale-down 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.toast-hiding {
+  animation: fade-out 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slide-in-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scale-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger delay classes for links list */
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.06s; }
+.stagger-3 { animation-delay: 0.09s; }
+.stagger-4 { animation-delay: 0.12s; }
+.stagger-5 { animation-delay: 0.15s; }
+.stagger-6 { animation-delay: 0.18s; }
+.stagger-7 { animation-delay: 0.21s; }
+
+/* Subtle Silk Ambient Orbs (#cb9795, #dfb6b5, #ffeadb) */
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(28px, -22px) scale(1.08); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-24px, 18px) scale(1.1); }
+}
+
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+.ambient-orb-1 {
+  top: -120px;
+  right: -90px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(203, 151, 149, 0.45) 0%, rgba(223, 182, 181, 0.22) 60%, transparent 100%);
+  animation: orbFloat1 16s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  bottom: -120px;
+  left: -90px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(223, 182, 181, 0.48) 0%, rgba(255, 234, 219, 0.25) 60%, transparent 100%);
+  animation: orbFloat2 18s ease-in-out infinite;
+}
+
+.ambient-orb-3 {
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(223, 182, 181, 0.14) 70%, transparent 100%);
+}
+
+[data-theme="dark"] .ambient-orb-1 {
+  background: radial-gradient(circle, rgba(203, 151, 149, 0.22) 0%, transparent 70%);
+}
+
+[data-theme="dark"] .ambient-orb-2 {
+  background: radial-gradient(circle, rgba(223, 182, 181, 0.18) 0%, transparent 70%);
+}
+
+[data-theme="dark"] .ambient-orb-3 {
+  opacity: 0.2;
+}
+
+/* Interactive Ripple Effect on Click */
+.has-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(203, 151, 149, 0.25);
+  transform: scale(0);
+  animation: ripple-effect 0.5s linear;
+  pointer-events: none;
+}
+
+.link-card-featured .ripple-circle {
+  background: rgba(255, 234, 219, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
