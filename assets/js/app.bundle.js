@@ -2116,7 +2116,7 @@
     "linkpage_settings_kady_v1",
     "linkpage_settings"
   ];
-  var TRENDY_LOGO_PATH = "/assets/aistudio/trendy_logo_transparent.png";
+  var TRENDY_LOGO_PATH = "/assets/aistudio/748306877_122098669023399806_964883390805196356_n_1575c6d3.jpg";
   var DEFAULT_SETTINGS = {
     brand: {
       name: "Trendy Shop",
@@ -2177,6 +2177,16 @@
         badge: ""
       },
       {
+        id: "l_wa_channel",
+        platform: "WhatsApp Channel",
+        label: "\u0642\u0646\u0627\u0629 \u0627\u0644\u0648\u0627\u062A\u0633\u0627\u0628",
+        subtitle: "\u062A\u0627\u0628\u0639\u064A \u0623\u062D\u062F\u062B \u0627\u0644\u0639\u0631\u0648\u0636 \u0648\u0627\u0644\u062A\u0634\u0643\u064A\u0644\u0627\u062A \u0644\u062D\u0638\u0629 \u0628\u0644\u062D\u0638\u0629",
+        url: "https://whatsapp.com/channel/0029VbFCYBR3gvWezWQKx33J",
+        enabled: true,
+        featured: false,
+        badge: ""
+      },
+      {
         id: "l_fb",
         platform: "Facebook",
         label: "\u0641\u064A\u0633 \u0628\u0648\u0643",
@@ -2207,11 +2217,21 @@
         badge: ""
       },
       {
+        id: "l_tg",
+        platform: "Telegram",
+        label: "\u062A\u0644\u064A\u062C\u0631\u0627\u0645",
+        subtitle: "@Trendyshoope \xB7 \u0642\u0646\u0627\u0629 \u062A\u0644\u064A\u062C\u0631\u0627\u0645 \u0627\u0644\u0631\u0633\u0645\u064A\u0629",
+        url: "https://t.me/Trendyshoope",
+        enabled: true,
+        featured: false,
+        badge: ""
+      },
+      {
         id: "l_map",
         platform: "Google Maps",
         label: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
         subtitle: "\u0627\u0644\u0627\u062A\u062C\u0627\u0647\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0642\u0639 \u0639\u0628\u0631 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644",
-        url: "https://maps.app.goo.gl/3mDpUtWZTbQUMs136",
+        url: "https://maps.app.goo.gl/K6FaNz4Z5Pspc1AF9",
         enabled: true,
         featured: false,
         badge: ""
@@ -2219,7 +2239,7 @@
     ],
     seo: {
       metaTitle: "Trendy Shop | \u0645\u062A\u062C\u0631 \u062A\u0631\u064A\u0646\u062F\u064A",
-      metaDescription: "\u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0644\u0645\u062A\u062C\u0631 \u062A\u0631\u064A\u0646\u062F\u064A (Trendy Shop) - \u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633 \u0627\u0628\u060C \u0641\u064A\u0633 \u0628\u0648\u0643\u060C \u0627\u0646\u0633\u062A\u063A\u0631\u0627\u0645\u060C \u062A\u064A\u0643 \u062A\u0648\u0643\u060C \u0623\u0648 \u062A\u0641\u0636\u0644 \u0628\u0632\u064A\u0627\u0631\u062A\u0646\u0627.",
+      metaDescription: "\u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0644\u0645\u062A\u062C\u0631 \u062A\u0631\u064A\u0646\u062F\u064A (Trendy Shop) - \u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633 \u0627\u0628\u060C \u0642\u0646\u0627\u0629 \u0627\u0644\u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0641\u064A\u0633 \u0628\u0648\u0643\u060C \u0627\u0646\u0633\u062A\u063A\u0631\u0627\u0645\u060C \u062A\u064A\u0643 \u062A\u0648\u0643\u060C \u062A\u0644\u064A\u062C\u0631\u0627\u0645\u060C \u0623\u0648 \u062A\u0641\u0636\u0644 \u0628\u0632\u064A\u0627\u0631\u062A\u0646\u0627.",
       keywords: "Trendy Shop, \u0645\u062A\u062C\u0631 \u062A\u0631\u064A\u0646\u062F\u064A, \u062A\u0631\u064A\u0646\u062F\u064A \u0634\u0648\u0628, \u0623\u0632\u064A\u0627\u0621, \u062A\u0633\u0648\u0642, \u0645\u0644\u0627\u0628\u0633, \u0645\u0635\u0631"
     },
     qr: {
@@ -2256,12 +2276,39 @@
       qr: { ...defaults.qr, ...parsed.qr || {} },
       links: Array.isArray(parsed.links) && parsed.links.length > 0 ? parsed.links : defaults.links
     };
-    const isStaleLogo = (val) => !val || val.includes("eldoctor_logo") || val.includes("el doctor logo") || val.includes("748306877_") || val.includes("image_faf14e8f");
-    if (isStaleLogo(merged.logo.url)) {
+    if (!merged.logo.url || merged.logo.url.includes("eldoctor_logo") || merged.logo.url.includes("el doctor logo")) {
       merged.logo.url = TRENDY_LOGO_PATH;
     }
-    if (isStaleLogo(merged.profile.avatar)) {
+    if (!merged.profile.avatar || merged.profile.avatar.includes("eldoctor_logo") || merged.profile.avatar.includes("el doctor logo")) {
       merged.profile.avatar = TRENDY_LOGO_PATH;
+    }
+    if (Array.isArray(merged.links)) {
+      merged.links = merged.links.map((link) => {
+        if (link.id === "l_map" || link.url && link.url.includes("3mDpUtWZTbQUMs136")) {
+          return { ...link, url: "https://maps.app.goo.gl/K6FaNz4Z5Pspc1AF9" };
+        }
+        return link;
+      });
+      const hasWaChannel = merged.links.some((l) => l.id === "l_wa_channel" || l.url && l.url.includes("0029VbFCYBR3gvWezWQKx33J"));
+      if (!hasWaChannel) {
+        const waIdx = merged.links.findIndex((l) => l.id === "l_wa" || l.platform === "WhatsApp");
+        const waChannelDefault = defaults.links.find((l) => l.id === "l_wa_channel");
+        if (waChannelDefault) {
+          merged.links.splice(waIdx >= 0 ? waIdx + 1 : 0, 0, waChannelDefault);
+        }
+      }
+      const hasTg = merged.links.some((l) => l.id === "l_tg" || l.url && l.url.includes("t.me/Trendyshoope"));
+      if (!hasTg) {
+        const mapIdx = merged.links.findIndex((l) => l.id === "l_map" || l.platform === "Google Maps");
+        const tgDefault = defaults.links.find((l) => l.id === "l_tg");
+        if (tgDefault) {
+          if (mapIdx >= 0) {
+            merged.links.splice(mapIdx, 0, tgDefault);
+          } else {
+            merged.links.push(tgDefault);
+          }
+        }
+      }
     }
     return merged;
   }
@@ -2353,6 +2400,13 @@
       defaultLabel: "Message on WhatsApp",
       color: "#25d366",
       svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`
+    },
+    "WhatsApp Channel": {
+      name: "WhatsApp Channel",
+      placeholder: "https://whatsapp.com/channel/...",
+      defaultLabel: "Follow WhatsApp Channel",
+      color: "#25d366",
+      svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>`
     },
     TikTok: {
       name: "TikTok",
@@ -2667,15 +2721,14 @@
     if (!containerElement || !settings) return;
     applyThemeStyles(settings);
     const { brand, logo, profile, links } = settings;
-    const isStaleLogo = (val) => val.includes("eldoctor_logo") || val.includes("el doctor logo") || val.includes("748306877_") || val.includes("image_faf14e8f");
     let avatarSrc = profile && profile.avatar || TRENDY_LOGO_PATH;
-    if (isStaleLogo(avatarSrc)) {
+    if (avatarSrc.includes("eldoctor_logo") || avatarSrc.includes("el doctor logo")) {
       avatarSrc = TRENDY_LOGO_PATH;
     } else if (!avatarSrc.startsWith("http") && !avatarSrc.startsWith("data:") && !avatarSrc.startsWith("/") && !avatarSrc.startsWith("assets/") && !avatarSrc.startsWith(".")) {
       avatarSrc = "./" + avatarSrc;
     }
     let logoSrc = logo ? logo.url : "";
-    if (isStaleLogo(logoSrc)) {
+    if (logoSrc.includes("eldoctor_logo") || logoSrc.includes("el doctor logo")) {
       logoSrc = TRENDY_LOGO_PATH;
     }
     const activeLinks = (links || []).filter(

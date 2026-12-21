@@ -16,7 +16,7 @@ const LEGACY_STORAGE_KEYS = [
   'linkpage_settings'
 ];
 
-export const TRENDY_LOGO_PATH = '/assets/aistudio/trendy_logo_transparent.png';
+export const TRENDY_LOGO_PATH = '/assets/aistudio/748306877_122098669023399806_964883390805196356_n_1575c6d3.jpg';
 
 export const DEFAULT_SETTINGS = {
   brand: {
@@ -77,6 +77,16 @@ export const DEFAULT_SETTINGS = {
       badge: ''
     },
     {
+      id: 'l_wa_channel',
+      platform: 'WhatsApp Channel',
+      label: 'قناة الواتساب',
+      subtitle: 'تابعي أحدث العروض والتشكيلات لحظة بلحظة',
+      url: 'https://whatsapp.com/channel/0029VbFCYBR3gvWezWQKx33J',
+      enabled: true,
+      featured: false,
+      badge: ''
+    },
+    {
       id: 'l_fb',
       platform: 'Facebook',
       label: 'فيس بوك',
@@ -107,11 +117,21 @@ export const DEFAULT_SETTINGS = {
       badge: ''
     },
     {
+      id: 'l_tg',
+      platform: 'Telegram',
+      label: 'تليجرام',
+      subtitle: '@Trendyshoope · قناة تليجرام الرسمية',
+      url: 'https://t.me/Trendyshoope',
+      enabled: true,
+      featured: false,
+      badge: ''
+    },
+    {
       id: 'l_map',
       platform: 'Google Maps',
       label: 'العنوان',
       subtitle: 'الاتجاهات والموقع عبر خرائط جوجل',
-      url: 'https://maps.app.goo.gl/3mDpUtWZTbQUMs136',
+      url: 'https://maps.app.goo.gl/K6FaNz4Z5Pspc1AF9',
       enabled: true,
       featured: false,
       badge: ''
@@ -119,7 +139,7 @@ export const DEFAULT_SETTINGS = {
   ],
   seo: {
     metaTitle: 'Trendy Shop | متجر تريندي',
-    metaDescription: 'الصفحة الرسمية لمتجر تريندي (Trendy Shop) - تواصل معنا عبر واتس اب، فيس بوك، انستغرام، تيك توك، أو تفضل بزيارتنا.',
+    metaDescription: 'الصفحة الرسمية لمتجر تريندي (Trendy Shop) - تواصل معنا عبر واتس اب، قناة الواتساب، فيس بوك، انستغرام، تيك توك، تليجرام، أو تفضل بزيارتنا.',
     keywords: 'Trendy Shop, متجر تريندي, تريندي شوب, أزياء, تسوق, ملابس, مصر'
   },
   qr: {
@@ -168,18 +188,41 @@ function mergeWithDefaults(parsed) {
     links: Array.isArray(parsed.links) && parsed.links.length > 0 ? parsed.links : defaults.links
   };
 
-  const isStaleLogo = (val) =>
-    !val ||
-    val.includes('eldoctor_logo') ||
-    val.includes('el doctor logo') ||
-    val.includes('748306877_') ||
-    val.includes('image_faf14e8f');
-
-  if (isStaleLogo(merged.logo.url)) {
+  if (!merged.logo.url || merged.logo.url.includes('eldoctor_logo') || merged.logo.url.includes('el doctor logo')) {
     merged.logo.url = TRENDY_LOGO_PATH;
   }
-  if (isStaleLogo(merged.profile.avatar)) {
+  if (!merged.profile.avatar || merged.profile.avatar.includes('eldoctor_logo') || merged.profile.avatar.includes('el doctor logo')) {
     merged.profile.avatar = TRENDY_LOGO_PATH;
+  }
+
+  // Upgrade old Trendy Shop map link and add new Telegram / WhatsApp Channel links if missing
+  if (Array.isArray(merged.links)) {
+    merged.links = merged.links.map((link) => {
+      if (link.id === 'l_map' || (link.url && link.url.includes('3mDpUtWZTbQUMs136'))) {
+        return { ...link, url: 'https://maps.app.goo.gl/K6FaNz4Z5Pspc1AF9' };
+      }
+      return link;
+    });
+    const hasWaChannel = merged.links.some((l) => l.id === 'l_wa_channel' || (l.url && l.url.includes('0029VbFCYBR3gvWezWQKx33J')));
+    if (!hasWaChannel) {
+      const waIdx = merged.links.findIndex((l) => l.id === 'l_wa' || l.platform === 'WhatsApp');
+      const waChannelDefault = defaults.links.find((l) => l.id === 'l_wa_channel');
+      if (waChannelDefault) {
+        merged.links.splice(waIdx >= 0 ? waIdx + 1 : 0, 0, waChannelDefault);
+      }
+    }
+    const hasTg = merged.links.some((l) => l.id === 'l_tg' || (l.url && l.url.includes('t.me/Trendyshoope')));
+    if (!hasTg) {
+      const mapIdx = merged.links.findIndex((l) => l.id === 'l_map' || l.platform === 'Google Maps');
+      const tgDefault = defaults.links.find((l) => l.id === 'l_tg');
+      if (tgDefault) {
+        if (mapIdx >= 0) {
+          merged.links.splice(mapIdx, 0, tgDefault);
+        } else {
+          merged.links.push(tgDefault);
+        }
+      }
+    }
   }
 
   return merged;

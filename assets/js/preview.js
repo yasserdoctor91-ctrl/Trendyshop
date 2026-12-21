@@ -14,14 +14,8 @@ export function renderPreview(settings, containerElement) {
 
   const { brand, logo, profile, links } = settings;
 
-  const isStaleLogo = (val) =>
-    val.includes('eldoctor_logo') ||
-    val.includes('el doctor logo') ||
-    val.includes('748306877_') ||
-    val.includes('image_faf14e8f');
-
   let avatarSrc = (profile && profile.avatar) || TRENDY_LOGO_PATH;
-  if (isStaleLogo(avatarSrc)) {
+  if (avatarSrc.includes('eldoctor_logo') || avatarSrc.includes('el doctor logo')) {
     avatarSrc = TRENDY_LOGO_PATH;
   } else if (
     !avatarSrc.startsWith('http') &&
@@ -34,7 +28,7 @@ export function renderPreview(settings, containerElement) {
   }
 
   let logoSrc = logo ? logo.url : '';
-  if (isStaleLogo(logoSrc)) {
+  if (logoSrc.includes('eldoctor_logo') || logoSrc.includes('el doctor logo')) {
     logoSrc = TRENDY_LOGO_PATH;
   }
 

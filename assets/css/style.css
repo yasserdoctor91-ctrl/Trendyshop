@@ -157,31 +157,32 @@ body {
 .avatar-container {
   position: relative;
   width: 100%;
-  max-width: 280px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  max-width: 310px;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 12px 30px rgba(133, 81, 79, 0.13);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .avatar-container:hover {
   transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(133, 81, 79, 0.18);
 }
 
 .profile-avatar {
   width: 100%;
-  height: auto;
-  max-height: 185px;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(133, 81, 79, 0.14));
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transform: scale(1.32);
+  filter: contrast(1.06) saturate(1.08);
   display: block;
-}
-
-[data-theme="dark"] .profile-avatar {
-  filter: brightness(1.1) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .brand-logo-badge {
